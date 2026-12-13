@@ -1,66 +1,1455 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="data:,">
-  <title>أهلاً بك</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التنظيم الهرموني للتحلون - السنة الثانية ثانوي علوم تجريبية</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
   <style>
-    :root { --ink:#18211d; --cream:#f4f0e6; --green:#2f5d50; --lime:#d8e8a3; --orange:#ef9d78; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; font-family:Tahoma,Arial,sans-serif; color:var(--ink); background:radial-gradient(circle at 12% 18%,rgba(216,232,163,.75) 0 8%,transparent 8.5%),var(--cream); }
-    .shell { min-height:100vh; display:grid; grid-template-rows:auto 1fr auto; padding:28px clamp(20px,5vw,72px); }
-    nav { display:flex; align-items:center; justify-content:space-between; }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; }
-    .brand-mark { width:38px; height:38px; display:grid; place-items:center; border:2px solid var(--ink); border-radius:50%; background:var(--lime); transform:rotate(-8deg); }
-    .links { display:flex; gap:clamp(18px,3vw,42px); font-size:14px; }
-    .links a { color:inherit; text-decoration:none; }
-    main { display:grid; grid-template-columns:1.08fr .92fr; align-items:center; gap:clamp(28px,6vw,90px); width:100%; max-width:1180px; margin:0 auto; padding:54px 0; }
-    .eyebrow { display:inline-flex; align-items:center; gap:8px; margin-bottom:18px; font-size:14px; font-weight:700; }
-    .eyebrow::before { content:""; width:34px; height:2px; background:var(--orange); }
-    h1 { max-width:720px; margin:0; font-size:clamp(52px,8vw,104px); line-height:.96; letter-spacing:-.055em; }
-    h1 span { color:var(--green); }
-    .lead { max-width:520px; margin:26px 0 34px; color:#59615d; font-size:clamp(16px,1.5vw,20px); line-height:1.9; }
-    .actions { display:flex; align-items:center; gap:18px; }
-    .button { min-width:150px; display:inline-flex; justify-content:center; align-items:center; gap:10px; padding:15px 22px; border:2px solid var(--ink); border-radius:999px; background:var(--ink); color:white; text-decoration:none; font-weight:700; box-shadow:5px 5px 0 var(--orange); transition:transform .2s,box-shadow .2s; }
-    .button:hover { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--orange); }
-    .art { position:relative; min-height:500px; display:grid; place-items:center; }
-    .sun { position:absolute; width:430px; height:430px; border:2px solid var(--ink); border-radius:50%; background:var(--lime); }
-    .sun::before,.sun::after { content:""; position:absolute; border:2px solid var(--ink); border-radius:50%; }
-    .sun::before { width:310px; height:310px; left:58px; top:58px; border-color:rgba(24,33,29,.18); }
-    .sun::after { width:140px; height:140px; right:-28px; top:54px; background:var(--orange); }
-    .arch { position:relative; z-index:2; width:248px; height:350px; border:3px solid var(--ink); border-bottom:0; border-radius:124px 124px 12px 12px; background:var(--cream); box-shadow:14px 14px 0 var(--green); display:grid; place-items:center; }
-    .arch-inner { width:145px; height:215px; margin-top:70px; border:3px solid var(--ink); border-bottom:0; border-radius:73px 73px 0 0; background:var(--orange); }
-    .star { position:absolute; z-index:3; width:56px; height:56px; left:8%; bottom:18%; background:var(--orange); clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 93%,50% 71%,21% 93%,32% 57%,2% 35%,39% 35%); transform:rotate(12deg); }
-    footer { display:flex; justify-content:space-between; color:#747b77; font-size:13px; }
-    @media (max-width:850px) {
-      .shell { padding:22px 20px; } .links { display:none; }
-      main { grid-template-columns:1fr; text-align:center; padding:38px 0 20px; }
-      h1 { margin-inline:auto; } .eyebrow { justify-content:center; } .lead { margin-inline:auto; } .actions { justify-content:center; }
-      .art { min-height:390px; transform:scale(.82); margin:-30px 0; }
-      footer { justify-content:center; } footer span:last-child { display:none; }
+    :root {
+      --bg-deep: #060d1f;
+      --bg-card: rgba(15, 29, 58, 0.78);
+      --accent-cyan: #06b6d4;
+      --accent-teal: #14b8a6;
+      --accent-gold: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-indigo: #6366f1;
     }
-    @media (max-width:480px) { h1 { font-size:48px; } .art { transform:scale(.68); margin:-70px 0; } }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 15% 20%, #0f254a 0%, #060d1f 55%, #030712 100%);
+      color: #f1f5f9;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Animated scientific background grid & particles */
+    .sci-grid {
+      background-image: 
+        linear-gradient(to right, rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .glass-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-sub {
+      background: rgba(10, 20, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-sub:hover {
+      border-color: rgba(6, 182, 212, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* Slide Transitions & Staggered Reveals */
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide.active {
+      display: block;
+      animation: slideEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .stagger-1 { animation: fadeUp 0.5s ease 0.08s both; }
+    .stagger-2 { animation: fadeUp 0.5s ease 0.18s both; }
+    .stagger-3 { animation: fadeUp 0.5s ease 0.28s both; }
+    .stagger-4 { animation: fadeUp 0.5s ease 0.38s both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Biological Pulse & Flow Animations */
+    @keyframes pulseCell {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.4)); }
+      50% { transform: scale(1.04); filter: drop-shadow(0 0 16px rgba(6, 182, 212, 0.8)); }
+    }
+
+    .cell-pulse {
+      animation: pulseCell 2.8s infinite ease-in-out;
+      transform-origin: center;
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -36; }
+    }
+
+    .flow-arrow {
+      stroke-dasharray: 8 4;
+      animation: flowDash 1.2s linear infinite;
+    }
+
+    @keyframes floatMolecule {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(6deg); }
+    }
+
+    .molecule-float {
+      animation: floatMolecule 3.2s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060d1f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a8a;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #06b6d4;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6 0%, #10b981 35%, #10b981 55%, #f59e0b 75%, #ef4444 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      background-color: #ffffff;
+      border: 3px solid #06b6d4;
+      height: 22px;
+      width: 22px;
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.9);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
   </style>
 </head>
-<body>
-  <div class="shell">
-    <nav aria-label="التنقل الرئيسي">
-      <div class="brand"><span class="brand-mark">✦</span><span>نَوْر</span></div>
-      <div class="links"><a href="#about">عن نَوْر</a><a href="#services">الخدمات</a><a href="#contact">تواصل معنا</a></div>
-    </nav>
-    <main>
-      <section>
-        <div class="eyebrow">مرحباً بك في عالمنا</div>
-        <h1>ابدأ رحلتك <span>من هنا</span></h1>
-        <p class="lead">نصنع أفكاراً بسيطة وملهمة تتحول إلى تجارب جميلة، لأن البداية الكبيرة تنمو من خطوة صغيرة.</p>
-        <div class="actions"><a class="button" href="#start">اكتشف المزيد <span aria-hidden="true">←</span></a></div>
+<body class="sci-grid flex flex-col justify-between min-h-screen select-none">
+
+  <!-- Top Navigation & Progress Bar -->
+  <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-cyan-500/20 px-3 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <!-- Curriculum Badge & Menu Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="toggleSidebarBtn" onclick="toggleSidebar()" title="فهرس الشرائح"
+          class="p-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/30 transition flex items-center gap-2">
+          <i class="fa-solid fa-layer-group text-base"></i>
+          <span class="hidden md:inline text-sm font-bold">الشرائح</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+          <span class="text-xs sm:text-sm font-bold text-cyan-300 tracking-wide">2 ع تج | علوم الطبيعة والحياة</span>
+        </div>
+      </div>
+
+      <!-- Center Slide Title Indicator -->
+      <div id="headerSlideTitle" class="hidden lg:block text-sm font-bold text-slate-300 truncate max-w-md">
+        التنظيم الهرموني للتحلون
+      </div>
+
+      <!-- Right Controls: Slide Counter & Fullscreen -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs sm:text-sm font-extrabold text-amber-400">
+          <span id="currentSlideNum">1</span> / <span id="totalSlidesNum">10</span>
+        </div>
+        <button onclick="toggleFullScreen()" title="ملء الشاشة"
+          class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-600/50 transition">
+          <i id="fullscreenIcon" class="fa-solid fa-expand"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-800 mt-2 rounded-full overflow-hidden">
+      <div id="progressBar" class="h-full bg-gradient-to-l from-cyan-400 via-teal-400 to-amber-400 transition-all duration-500 rounded-full" style="width: 9%;"></div>
+    </div>
+  </header>
+
+  <!-- Sidebar Drawer (Slide Index) -->
+  <aside id="slideSidebar" class="fixed inset-y-0 right-0 z-50 w-80 max-w-[85vw] bg-slate-950/95 backdrop-blur-xl border-l border-cyan-500/30 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-2 text-cyan-400 font-extrabold">
+        <i class="fa-solid fa-dna"></i>
+        <span>فهرس العرض التقديمي</span>
+      </div>
+      <button onclick="toggleSidebar()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+    <div id="sidebarList" class="p-3 overflow-y-auto flex-1 space-y-2">
+      <!-- Populated dynamically via JS -->
+    </div>
+    <div class="p-3 border-t border-slate-800 text-xs text-slate-400 text-center">
+      استخدم أسهم لوحة المفاتيح <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-cyan-300">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-cyan-300">→</kbd> للتنقل
+    </div>
+  </aside>
+
+  <!-- Overlay when sidebar open -->
+  <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 z-40 hidden backdrop-blur-xs"></div>
+
+  <!-- Main Presentation Stage -->
+  <main class="flex-1 flex items-center justify-center p-3 sm:p-6 lg:p-8">
+    <div class="w-full max-w-6xl">
+
+      <!-- ==================== SLIDE 1: TITLE SLIDE ==================== -->
+      <section class="slide active glass-panel rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden" data-title="1. واجهة الدرس والمجال التعلمي">
+        <!-- Decorative SVG Molecular Ring -->
+        <svg class="absolute -left-20 -bottom-20 w-80 h-80 opacity-15 pointer-events-none" viewBox="0 0 200 200">
+          <polygon points="100,15 175,58 175,142 100,185 25,142 25,58" fill="none" stroke="#06b6d4" stroke-width="3" />
+          <polygon points="100,35 158,68 158,132 100,165 42,132 42,68" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4" />
+          <circle cx="100" cy="100" r="22" fill="#06b6d4" />
+        </svg>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="lg:col-span-7 space-y-5 text-right">
+            <div class="stagger-1 inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-bold">
+              <i class="fa-solid fa-graduation-cap text-amber-400"></i>
+              <span>المستوى: السنة الثانية ثانوي — شعبة العلوم التجريبية</span>
+            </div>
+
+            <div class="stagger-2 space-y-2">
+              <p class="text-teal-400 font-bold text-sm sm:text-base">المجال التعلمي (01): آليات التنظيم على مستوى العضوية</p>
+              <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight text-transparent bg-clip-text bg-gradient-to-l from-white via-cyan-200 to-teal-300">
+                التنظيم الهرموني للتحلون
+              </h1>
+              <p class="text-amber-400 font-extrabold text-lg sm:text-xl pt-1">
+                الوحدة التعلمية (02): كيف تحافظ العضوية على ثبات نسبة السكر في الدم؟
+              </p>
+            </div>
+
+            <p class="stagger-3 text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+              دراسة علمية تفاعلية شاملة لآليات القصور السكري والإفراط السكري، دور البنكرياس كغدة صماء، هرموني الأنسولين والغلوكاغون، ومفهوم جهاز التنظيم الخلطي وفق المنهاج الدراسي الجزائري.
+            </p>
+
+            <!-- بطاقة فريق العمل والمؤسسة التربوية -->
+            <div class="stagger-3 glass-sub rounded-2xl p-4 sm:p-5 border border-cyan-400/30 bg-gradient-to-l from-slate-900/90 via-cyan-950/30 to-slate-900/90 shadow-lg max-w-2xl">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-700/70">
+                <span class="text-xs sm:text-sm font-black text-cyan-300 flex items-center gap-2">
+                  <i class="fa-solid fa-users-gear text-amber-400"></i>
+                  <span>إعداد وتقديم فريق العمل</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
+                  <i class="fa-solid fa-school ml-1"></i> ثانوية نعيمي عبد الله - تيزي -
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-2.5">
+                <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80">
+                  <span class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 flex items-center justify-center font-black text-sm shrink-0">
+                    <i class="fa-solid fa-user-graduate"></i>
+                  </span>
+                  <div>
+                    <div class="text-[11px] text-slate-400 font-semibold">عضو الفريق (01)</div>
+                    <div class="text-sm font-black text-white">لعيادي محمد أمين</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80">
+                  <span class="w-8 h-8 rounded-xl bg-teal-500/20 text-teal-300 border border-teal-400/30 flex items-center justify-center font-black text-sm shrink-0">
+                    <i class="fa-solid fa-user-graduate"></i>
+                  </span>
+                  <div>
+                    <div class="text-[11px] text-slate-400 font-semibold">عضو الفريق (02)</div>
+                    <div class="text-sm font-black text-white">بن يخو عبد الرحمان</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-300 pt-1">
+                <span class="font-bold text-teal-300">
+                  <i class="fa-solid fa-chalkboard-user ml-1"></i> القسم: السنة الثانية ثانوي علوم تجريبية
+                </span>
+                <span class="text-slate-400 hidden sm:inline">الموسم الدراسي</span>
+              </div>
+            </div>
+
+            <div class="stagger-4 pt-3 flex flex-wrap items-center gap-3">
+              <button onclick="nextSlide()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-l from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-slate-950 font-black text-base shadow-lg shadow-cyan-500/30 transition transform hover:scale-105 flex items-center gap-2">
+                <span>ابدأ العرض التفاعلي</span>
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <button onclick="goToSlide(8)" class="px-5 py-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 text-amber-300 border border-amber-400/30 font-bold text-sm sm:text-base transition flex items-center gap-2">
+                <i class="fa-solid fa-flask-vial"></i>
+                <span>المختبر الافتراضي</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Scientific Illustration: Glucose Hexagon & Homeostasis Balance -->
+          <div class="lg:col-span-5 flex justify-center stagger-3">
+            <div class="relative w-full max-w-sm p-6 rounded-3xl bg-slate-900/70 border border-cyan-500/25 shadow-inner">
+              <svg viewBox="0 0 320 300" class="w-full h-auto">
+                <defs>
+                  <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#22d3ee" />
+                    <stop offset="100%" stop-color="#10b981" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Background Glow -->
+                <circle cx="160" cy="145" r="115" fill="url(#glowCyan)" />
+
+                <!-- Glucose Molecule (Pyranose Ring) -->
+                <g class="molecule-float">
+                  <polygon points="160,55 225,92 225,168 160,205 95,168 95,92" fill="rgba(6,182,212,0.12)" stroke="url(#hexGrad)" stroke-width="4" />
+                  <!-- Oxygen atom in ring -->
+                  <circle cx="225" cy="92" r="14" fill="#f43f5e" />
+                  <text x="225" y="97" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">O</text>
+                  <!-- Carbon vertices -->
+                  <circle cx="160" cy="55" r="8" fill="#38bdf8" />
+                  <circle cx="225" cy="168" r="8" fill="#38bdf8" />
+                  <circle cx="160" cy="205" r="8" fill="#38bdf8" />
+                  <circle cx="95" cy="168" r="8" fill="#38bdf8" />
+                  <circle cx="95" cy="92" r="8" fill="#38bdf8" />
+                  <!-- CH2OH side chain -->
+                  <line x1="160" y1="55" x2="160" y2="25" stroke="#22d3ee" stroke-width="3" />
+                  <rect x="128" y="8" width="64" height="22" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5" />
+                  <text x="160" y="23" text-anchor="middle" fill="#67e8f9" font-size="11" font-weight="bold">CH₂OH</text>
+                  <!-- Formula inside -->
+                  <text x="160" y="132" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="900">C₆H₁₂O₆</text>
+                  <text x="160" y="152" text-anchor="middle" fill="#a5f3fc" font-size="12" font-weight="bold">غلوكوز الدم</text>
+                </g>
+
+                <!-- Equilibrium Badge at Bottom -->
+                <rect x="45" y="232" width="230" height="46" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2" />
+                <text x="160" y="253" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="bold">القيمة المرجعية للتحلون</text>
+                <text x="160" y="271" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">≈ 1.00 غ / ل (0.80 - 1.10)</text>
+              </svg>
+            </div>
+          </div>
+        </div>
       </section>
-      <section class="art" aria-label="رسم تجريدي">
-        <div class="sun"></div><div class="arch"><div class="arch-inner"></div></div><div class="star"></div>
+
+      <!-- ==================== SLIDE 2: CONCEPT OF GLYCEMIA & INTERACTIVE GLUCOMETER ==================== -->
+      <section class="slide glass-panel rounded-3xl p-6 sm:p-10" data-title="2. مفهوم التحلون والقيمة المرجعية">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">المحور الأول: المفهوم الفيزيولوجي</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">مفهوم التحلون والقيمة المرجعية</h2>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-teal-500/20 text-teal-300 border border-teal-400/30 text-xs sm:text-sm font-bold">
+            <i class="fa-solid fa-droplet text-rose-400 ml-1"></i> التوازن الداخلي (Homeostasis)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left Explanation Cards -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="glass-sub rounded-2xl p-4 sm:p-5 border-r-4 border-r-cyan-400">
+              <h3 class="text-lg font-extrabold text-cyan-300 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-book-open"></i> تعريف التحلون (La Glycémie)
+              </h3>
+              <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                هو <strong>تركيز الغلوكوز (سكر العنب) في بلازما الدم</strong>. يُعتبر الغلوكوز المستقلب الطاقوي الأساسي لجميع خلايا العضوية (خاصة الخلايا العصبية التي لا تدخره).
+              </p>
+            </div>
+
+            <div class="glass-sub rounded-2xl p-4 sm:p-5 border-r-4 border-r-emerald-400">
+              <h3 class="text-lg font-extrabold text-emerald-300 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-scale-balanced"></i> القيمة المرجعية للتحلون
+              </h3>
+              <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                رغم تناول الوجبات الغذائية (إمداد متقطع) أو الصيام والنشاط العضلي (استهلاك مستمر)، تبقى قيمة التحلون ثابتة نسبياً في حدود <strong>1 غ/ل</strong> (تتراوح طبيعياً بين <strong>0.80 و 1.10 غ/ل</strong>).
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="glass-sub rounded-2xl p-3.5 border border-rose-500/30 bg-rose-950/20">
+                <span class="text-rose-400 font-extrabold text-sm block mb-1"><i class="fa-solid fa-arrow-trend-up ml-1"></i> الإفراط السكري</span>
+                <p class="text-xs text-slate-300">ارتفاع التحلون فوق <strong>1.26 غ/ل</strong> صائماً (Hyperglycémie).</p>
+              </div>
+              <div class="glass-sub rounded-2xl p-3.5 border border-blue-500/30 bg-blue-950/20">
+                <span class="text-blue-400 font-extrabold text-sm block mb-1"><i class="fa-solid fa-arrow-trend-down ml-1"></i> القصور السكري</span>
+                <p class="text-xs text-slate-300">انخفاض التحلون تحت <strong>0.70 غ/ل</strong> (Hypoglycémie).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Glucometer Simulator -->
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl bg-slate-900/90 border border-cyan-500/30 p-5 sm:p-6 shadow-2xl">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-sm font-extrabold text-cyan-300 flex items-center gap-2">
+                  <i class="fa-solid fa-gauge-high text-amber-400"></i> جهاز قياس التحلون التفاعلي (Glucometer)
+                </span>
+                <span class="text-xs text-slate-400">حرّك المؤشر لاختبار الحالات</span>
+              </div>
+
+              <!-- Digital Glucometer Screen -->
+              <div id="glucometerBox" class="rounded-2xl p-5 bg-emerald-950/60 border-2 border-emerald-400 transition-colors duration-300 text-center mb-5">
+                <div class="text-xs font-bold text-slate-300 mb-1">نسبة الغلوكوز في الدم</div>
+                <div class="flex items-baseline justify-center gap-2">
+                  <span id="glucoValueDisplay" class="text-5xl sm:text-6xl font-black text-emerald-400 tracking-tight">1.00</span>
+                  <span class="text-lg font-bold text-slate-300">غ / ل</span>
+                </div>
+                <div id="glucoStatusBadge" class="inline-block mt-3 px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                  حالة طبيعية (توازن سكري - القيمة المرجعية)
+                </div>
+              </div>
+
+              <!-- Interactive Slider -->
+              <div class="space-y-2 mb-4">
+                <input id="glucoSlider" type="range" min="0.40" max="2.20" step="0.05" value="1.00" class="w-full" oninput="updateGlucometer(this.value)" />
+                <div class="flex justify-between text-xs font-bold text-slate-400 px-1">
+                  <span>0.40 (قصور حاد)</span>
+                  <span class="text-emerald-400">1.00 (طبيعي)</span>
+                  <span>2.20 (إفراط سكري)</span>
+                </div>
+              </div>
+
+              <!-- Dynamic Physiological Response Description -->
+              <div id="glucoActionText" class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <i class="fa-solid fa-circle-check text-emerald-400 ml-1"></i>
+                <strong>استجابة العضوية:</strong> توازن دقيق بين إفراز الأنسولين والغلوكاغون يحافظ على ثبات التحلون لتزويد الخلايا بالطاقة بانتظام.
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
-    </main>
-    <footer><span>© 2026 نَوْر. جميع الحقوق محفوظة</span><span>صُممت بحب واهتمام</span></footer>
-  </div>
+
+      <!-- ==================== SLIDE 3: PANCREAS HISTOLOGY (INTERACTIVE SVG) ==================== -->
+      <section class="slide glass-panel rounded-3xl p-6 sm:p-10" data-title="3. البنية النسيجية للبنكرياس">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">المحور الثاني: مقر تركيب الهرمونات المنظمة</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">البنية النسيجية للبنكرياس (المعثكلة)</h2>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs sm:text-sm font-bold">
+            غدة مختلطة (مزدوجة الإفراز)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Interactive SVG Histology Diagram -->
+          <div class="lg:col-span-7 bg-slate-900/90 rounded-3xl p-4 border border-cyan-500/25 relative">
+            <div class="text-xs text-cyan-300 font-bold mb-2 flex items-center justify-between">
+              <span><i class="fa-solid fa-microscope ml-1"></i> رسم تخطيطي لمقطع نسيجي في البنكرياس</span>
+              <span class="text-slate-400">انقر على العناصر للتفاصيل</span>
+            </div>
+
+            <svg viewBox="0 0 540 340" class="w-full h-auto rounded-2xl bg-slate-950/80 border border-slate-800">
+              <!-- Exocrine Acinar Cells (Surrounding clusters) -->
+              <g class="cursor-pointer hover:opacity-90 transition" onclick="selectPancreasPart('acinar')">
+                <!-- Top Left Acinus -->
+                <circle cx="85" cy="75" r="46" fill="#1e293b" stroke="#64748b" stroke-width="2.5" />
+                <circle cx="85" cy="75" r="14" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5" />
+                <circle cx="65" cy="55" r="6" fill="#94a3b8" /><circle cx="105" cy="55" r="6" fill="#94a3b8" />
+                <circle cx="65" cy="95" r="6" fill="#94a3b8" /><circle cx="105" cy="95" r="6" fill="#94a3b8" />
+                <!-- Pancreatic Duct -->
+                <path d="M85,75 L35,140" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+
+                <!-- Bottom Left Acinus -->
+                <circle cx="85" cy="260" r="46" fill="#1e293b" stroke="#64748b" stroke-width="2.5" />
+                <circle cx="85" cy="260" r="14" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5" />
+                <circle cx="65" cy="240" r="6" fill="#94a3b8" /><circle cx="105" cy="240" r="6" fill="#94a3b8" />
+                <circle cx="65" cy="280" r="6" fill="#94a3b8" /><circle cx="105" cy="280" r="6" fill="#94a3b8" />
+
+                <!-- Top Right Acinus -->
+                <circle cx="455" cy="75" r="46" fill="#1e293b" stroke="#64748b" stroke-width="2.5" />
+                <circle cx="455" cy="75" r="14" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5" />
+                <circle cx="435" cy="55" r="6" fill="#94a3b8" /><circle cx="475" cy="55" r="6" fill="#94a3b8" />
+                <circle cx="435" cy="95" r="6" fill="#94a3b8" /><circle cx="475" cy="95" r="6" fill="#94a3b8" />
+
+                <!-- Bottom Right Acinus -->
+                <circle cx="455" cy="260" r="46" fill="#1e293b" stroke="#64748b" stroke-width="2.5" />
+                <circle cx="455" cy="260" r="14" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5" />
+                <circle cx="435" cy="240" r="6" fill="#94a3b8" /><circle cx="475" cy="240" r="6" fill="#94a3b8" />
+                <circle cx="435" cy="280" r="6" fill="#94a3b8" /><circle cx="475" cy="280" r="6" fill="#94a3b8" />
+              </g>
+
+              <!-- Islet of Langerhans (Central Endocrine Cluster) -->
+              <g class="cell-pulse">
+                <ellipse cx="270" cy="170" rx="135" ry="118" fill="rgba(6, 182, 212, 0.08)" stroke="#06b6d4" stroke-width="3" stroke-dasharray="8 4" />
+              </g>
+
+              <!-- Blood Capillary crossing the Islet -->
+              <path d="M120,170 Q270,145 420,170" fill="none" stroke="#e11d48" stroke-width="14" stroke-opacity="0.75" />
+              <path d="M120,170 Q270,145 420,170" fill="none" stroke="#fda4af" stroke-width="2" class="flow-arrow" />
+              <text x="270" y="152" text-anchor="middle" fill="#ffe4e6" font-size="11" font-weight="bold">شعيرة دموية (نقل الهرمونات)</text>
+
+              <!-- Alpha Cells (Peripheral - Amber/Orange) -->
+              <g class="cursor-pointer" onclick="selectPancreasPart('alpha')">
+                <circle cx="270" cy="76" r="20" fill="#d97706" stroke="#fde68a" stroke-width="2" />
+                <text x="270" y="81" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">α</text>
+
+                <circle cx="185" cy="115" r="20" fill="#d97706" stroke="#fde68a" stroke-width="2" />
+                <text x="185" y="120" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">α</text>
+
+                <circle cx="355" cy="115" r="20" fill="#d97706" stroke="#fde68a" stroke-width="2" />
+                <text x="355" y="120" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">α</text>
+
+                <circle cx="195" cy="230" r="20" fill="#d97706" stroke="#fde68a" stroke-width="2" />
+                <text x="195" y="235" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">α</text>
+
+                <circle cx="345" cy="230" r="20" fill="#d97706" stroke="#fde68a" stroke-width="2" />
+                <text x="345" y="235" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">α</text>
+
+                <circle cx="270" cy="264" r="20" fill="#d97706" stroke="#fde68a" stroke-width="2" />
+                <text x="270" y="269" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">α</text>
+              </g>
+
+              <!-- Beta Cells (Central - Cyan/Teal) -->
+              <g class="cursor-pointer" onclick="selectPancreasPart('beta')">
+                <circle cx="235" cy="115" r="21" fill="#0891b2" stroke="#a5f3fc" stroke-width="2" />
+                <text x="235" y="120" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">β</text>
+
+                <circle cx="305" cy="115" r="21" fill="#0891b2" stroke="#a5f3fc" stroke-width="2" />
+                <text x="305" y="120" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">β</text>
+
+                <circle cx="225" cy="198" r="21" fill="#0891b2" stroke="#a5f3fc" stroke-width="2" />
+                <text x="225" y="203" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">β</text>
+
+                <circle cx="270" cy="212" r="21" fill="#0891b2" stroke="#a5f3fc" stroke-width="2" />
+                <text x="270" y="217" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">β</text>
+
+                <circle cx="315" cy="198" r="21" fill="#0891b2" stroke="#a5f3fc" stroke-width="2" />
+                <text x="315" y="203" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">β</text>
+              </g>
+
+              <!-- Labels -->
+              <text x="270" y="318" text-anchor="middle" fill="#22d3ee" font-size="14" font-weight="bold">جـزيرة لانجـرهانس (إفراز داخلي صماء)</text>
+              <text x="85" y="165" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="bold">خلايا عنقودية</text>
+              <text x="455" y="165" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="bold">خلايا عنقودية</text>
+            </svg>
+          </div>
+
+          <!-- Right Interactive Details Cards -->
+          <div class="lg:col-span-5 space-y-3.5">
+            <button onclick="selectPancreasPart('beta')" id="card-beta" class="w-full text-right glass-sub rounded-2xl p-4 border-r-4 border-r-cyan-400 bg-cyan-950/30">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-cyan-300 text-base sm:text-lg">1. الخلايا بيتا (β) — المركزية</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold">~70% من الجزيرة</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1.5 leading-relaxed">
+                تتوضع في <strong>مركز جزر لانجرهانس</strong>، تتحسس لارتفاع نسبة السكر في الدم وتفرز هرمون <strong>الأنسولين</strong> (هرمون القصور السكري).
+              </p>
+            </button>
+
+            <button onclick="selectPancreasPart('alpha')" id="card-alpha" class="w-full text-right glass-sub rounded-2xl p-4 border-r-4 border-r-amber-400">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-amber-300 text-base sm:text-lg">2. الخلايا ألفا (α) — المحيطية</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">~20% من الجزيرة</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1.5 leading-relaxed">
+                تتوضع في <strong>محيط جزر لانجرهانس</strong>، تتحسس لانخفاض نسبة السكر في الدم وتفرز هرمون <strong>الغلوكاغون</strong> (هرمون الإفراط السكري).
+              </p>
+            </button>
+
+            <button onclick="selectPancreasPart('acinar')" id="card-acinar" class="w-full text-right glass-sub rounded-2xl p-4 border-r-4 border-r-slate-400">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-slate-200 text-base sm:text-lg">3. الخلايا العنقودية (إفراز خارجي)</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300 text-xs font-bold">وظيفة هضمية</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                تفرز العصارة البنكرياسية الغنية بالإنزيمات الهاضمة في العفج عبر القناة البنكرياسية (لا تتدخل في تنظيم التحلون).
+              </p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: INSULIN MECHANISM (HYPERGLYCEMIA REGULATION) ==================== -->
+      <section class="slide glass-panel rounded-3xl p-6 sm:p-10" data-title="4. آلية عمل الأنسولين (تنظيم الإفراط السكري)">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">المحور الثالث: الاستجابة للإفراط السكري</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">آلية عمل هرمون الأنسولين (بعد وجبة غذائية)</h2>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 text-xs sm:text-sm font-bold">
+            هرمون مخفِّض للتحلون (Hypoglycémiant)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Animated Molecular Diagram SVG -->
+          <div class="lg:col-span-7 bg-slate-900/90 rounded-3xl p-4 border border-cyan-500/30">
+            <svg viewBox="0 0 560 330" class="w-full h-auto rounded-2xl bg-slate-950/90">
+              <!-- Blood Vessel Top -->
+              <rect x="15" y="15" width="530" height="68" rx="16" fill="rgba(225, 29, 72, 0.25)" stroke="#f43f5e" stroke-width="2" />
+              <text x="450" y="38" fill="#fda4af" font-size="12" font-weight="bold">الدم (إفراط سكري &gt; 1.1 غ/ل)</text>
+
+              <!-- High Glucose Molecules in Blood -->
+              <g class="molecule-float">
+                <polygon points="60,35 72,42 72,56 60,63 48,56 48,42" fill="#facc15" />
+                <polygon points="105,30 117,37 117,51 105,58 93,51 93,37" fill="#facc15" />
+                <polygon points="150,42 162,49 162,63 150,70 138,63 138,49" fill="#facc15" />
+                <polygon points="260,35 272,42 272,56 260,63 248,56 248,42" fill="#facc15" />
+                <polygon points="330,45 342,52 342,66 330,73 318,66 318,52" fill="#facc15" />
+                <text x="195" y="55" fill="#fef08a" font-size="11" font-weight="bold">غلوكوز مرتفع</text>
+              </g>
+
+              <!-- Beta Cell Box (Left) -->
+              <rect x="20" y="115" width="165" height="195" rx="22" fill="rgba(8, 145, 178, 0.2)" stroke="#22d3ee" stroke-width="2.5" />
+              <circle cx="102" cy="180" r="26" fill="#0e7490" stroke="#67e8f9" stroke-width="2" class="cell-pulse" />
+              <text x="102" y="185" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">خلية β</text>
+              <text x="102" y="232" text-anchor="middle" fill="#a5f3fc" font-size="12" font-weight="bold">تتحسس لارتفاع الغلوكوز</text>
+              <text x="102" y="252" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">وتفرز الأنسولين</text>
+
+              <!-- Arrow Glucose -> Beta Cell -->
+              <path d="M90,83 L90,115" stroke="#facc15" stroke-width="3" class="flow-arrow" />
+              <!-- Arrow Beta Cell -> Insulin into Blood -->
+              <path d="M145,115 L195,83" stroke="#22d3ee" stroke-width="3" class="flow-arrow" />
+              <circle cx="205" cy="65" r="8" fill="#22d3ee" />
+              <text x="215" y="74" fill="#67e8f9" font-size="11" font-weight="bold">أنسولين</text>
+
+              <!-- Target Cell (Hepatocyte / Myocyte - Right) -->
+              <rect x="215" y="115" width="330" height="195" rx="24" fill="rgba(16, 185, 129, 0.14)" stroke="#10b981" stroke-width="2.5" />
+              <text x="440" y="140" fill="#6ee7b7" font-size="13" font-weight="bold">خلية منفذة (كبدية / عضلية)</text>
+
+              <!-- Specific Insulin Membrane Receptor -->
+              <path d="M265,103 L265,123 M257,103 Q265,112 273,103" stroke="#22d3ee" stroke-width="3.5" fill="none" />
+              <circle cx="265" cy="100" r="6" fill="#22d3ee" />
+              <text x="265" y="142" text-anchor="middle" fill="#67e8f9" font-size="10" font-weight="bold">مستقبل نوعي</text>
+
+              <!-- GLUT Transporter Channel -->
+              <rect x="332" y="106" width="22" height="20" rx="4" fill="#f59e0b" stroke="#fff" stroke-width="1.5" />
+              <text x="343" y="142" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="bold">ناقل GLUT</text>
+
+              <!-- Glucose entering & Polymerization to Glycogen -->
+              <path d="M343,75 L343,185" stroke="#facc15" stroke-width="3" class="flow-arrow" />
+              <text x="395" y="178" fill="#fef08a" font-size="11" font-weight="bold">نفاذية الغلوكوز</text>
+
+              <!-- Glycogen Chain -->
+              <g transform="translate(260, 215)">
+                <rect x="0" y="0" width="255" height="75" rx="14" fill="rgba(6, 78, 59, 0.7)" stroke="#34d399" stroke-width="1.5" />
+                <text x="127" y="24" text-anchor="middle" fill="#a7f3d0" font-size="12" font-weight="bold">بلمرة الغلوكوز (تكثيف):</text>
+                <!-- Linked hexagons representing glycogen -->
+                <circle cx="45" cy="48" r="10" fill="#facc15" />
+                <line x1="55" y1="48" x2="75" y2="48" stroke="#fff" stroke-width="2" />
+                <circle cx="85" cy="48" r="10" fill="#facc15" />
+                <line x1="95" y1="48" x2="115" y2="48" stroke="#fff" stroke-width="2" />
+                <circle cx="125" cy="48" r="10" fill="#facc15" />
+                <line x1="135" y1="48" x2="155" y2="48" stroke="#fff" stroke-width="2" />
+                <circle cx="165" cy="48" r="10" fill="#facc15" />
+                <text x="215" y="53" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">غليكوجين</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Step-by-Step Sequence -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="glass-sub rounded-2xl p-3.5 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-cyan-500 text-slate-950 font-black flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <div>
+                <h4 class="font-bold text-cyan-300 text-sm">التحسس والإفراز</h4>
+                <p class="text-xs sm:text-sm text-slate-300">تتحسس <strong>الخلايا β</strong> لارتفاع التحلون فتفرز <strong>الأنسولين</strong> في الدم (هرمون ذو طبيعة بروتينية).</p>
+              </div>
+            </div>
+
+            <div class="glass-sub rounded-2xl p-3.5 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-cyan-500 text-slate-950 font-black flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <div>
+                <h4 class="font-bold text-cyan-300 text-sm">التثبت على المستقبلات الغشائية</h4>
+                <p class="text-xs sm:text-sm text-slate-300">يتثبت الأنسولين على <strong>مستقبلات غشائية نوعية</strong> للخلايا المستهدفة (الكبد، العضلات، النسيج الدهني).</p>
+              </div>
+            </div>
+
+            <div class="glass-sub rounded-2xl p-3.5 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-cyan-500 text-slate-950 font-black flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <div>
+                <h4 class="font-bold text-cyan-300 text-sm">رفع نفاذية الغشاء للغلوكوز</h4>
+                <p class="text-xs sm:text-sm text-slate-300">تحفز الإشارة هجرة ودمج <strong>نواقل الغلوكوز (GLUT)</strong> في الغشاء الهيولي، مما يسرّع دخول الغلوكوز للخلايا.</p>
+              </div>
+            </div>
+
+            <div class="glass-sub rounded-2xl p-3.5 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-emerald-400 text-slate-950 font-black flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <div>
+                <h4 class="font-bold text-emerald-300 text-sm">التخزين والعودة للقيمة المرجعية</h4>
+                <p class="text-xs sm:text-sm text-slate-300">يُخزَّن الغلوكوز على شكل <strong>غليكوجين</strong> في الكبد والعضلات، أو <strong>ثلاثي غليسيريد</strong> في النسيج الدهني، فينخفض التحلون نحو <strong>1 غ/ل</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: GLUCAGON MECHANISM (HYPOGLYCEMIA REGULATION) ==================== -->
+      <section class="slide glass-panel rounded-3xl p-6 sm:p-10" data-title="5. آلية عمل الغلوكاغون (تنظيم القصور السكري)">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">المحور الرابع: الاستجابة للقصور السكري</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">آلية عمل هرمون الغلوكاغون (حالة صيام / جهد عضلي)</h2>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs sm:text-sm font-bold">
+            هرمون رافع للتحلون (Hyperglycémiant)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left Step-by-Step Explanation -->
+          <div class="lg:col-span-5 space-y-3 order-2 lg:order-1">
+            <div class="glass-sub rounded-2xl p-3.5 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <div>
+                <h4 class="font-bold text-amber-300 text-sm">التحسس للقصور السكري</h4>
+                <p class="text-xs sm:text-sm text-slate-300">عند انخفاض التحلون (صيام أو نشاط مكثف)، تتحسس <strong>الخلايا α</strong> وتفرز هرمون <strong>الغلوكاغون</strong> في الدم.</p>
+              </div>
+            </div>
+
+            <div class="glass-sub rounded-2xl p-3.5 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <div>
+                <h4 class="font-bold text-amber-300 text-sm">استهداف الخلايا الكبدية أساساً</h4>
+                <p class="text-xs sm:text-sm text-slate-300">يتثبت الغلوكاغون على <strong>مستقبلات غشائية نوعية</strong> على مستوى <strong>الخلايا الكبدية</strong> (العضو المنفذ الرئيسي للقصور السكري).</p>
+              </div>
+            </div>
+
+            <div class="glass-sub rounded-2xl p-3.5 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <div>
+                <h4 class="font-bold text-amber-300 text-sm">تنشيط إماهة الغليكوجين</h4>
+                <p class="text-xs sm:text-sm text-slate-300">ينشط الهرمون إنزيمات تفكيك (إماهة) <strong>الغليكوجين الكبدي</strong> إلى جزيئات <strong>غلوكوز</strong> حرة.</p>
+              </div>
+            </div>
+
+            <div class="glass-sub rounded-2xl p-3.5 flex items-start gap-3 bg-amber-950/20 border-amber-500/30">
+              <span class="w-7 h-7 rounded-full bg-emerald-400 text-slate-950 font-black flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <div>
+                <h4 class="font-bold text-emerald-300 text-sm">تحرير الغلوكوز في الدم</h4>
+                <p class="text-xs sm:text-sm text-slate-200">يُحرَّر الغلوكوز الناتج في الدورة الدموية، مما يرفع نسبة التحلون ويعيدها إلى القيمة المرجعية (<strong>1 غ/ل</strong>).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Animated Molecular Diagram SVG -->
+          <div class="lg:col-span-7 bg-slate-900/90 rounded-3xl p-4 border border-amber-500/30 order-1 lg:order-2">
+            <svg viewBox="0 0 560 330" class="w-full h-auto rounded-2xl bg-slate-950/90">
+              <!-- Blood Vessel Top -->
+              <rect x="15" y="15" width="530" height="68" rx="16" fill="rgba(59, 130, 246, 0.22)" stroke="#3b82f6" stroke-width="2" />
+              <text x="455" y="38" fill="#93c5fd" font-size="12" font-weight="bold">الدم (قصور سكري &lt; 0.8 غ/ل)</text>
+
+              <!-- Few Glucose Molecules -->
+              <polygon points="85,42 97,49 97,63 85,70 73,63 73,49" fill="#facc15" />
+              <text x="150" y="55" fill="#bfdbfe" font-size="11" font-weight="bold">نقص الغلوكوز</text>
+
+              <!-- Alpha Cell Box (Left) -->
+              <rect x="20" y="115" width="165" height="195" rx="22" fill="rgba(217, 119, 6, 0.2)" stroke="#f59e0b" stroke-width="2.5" />
+              <circle cx="102" cy="180" r="26" fill="#b45309" stroke="#fde68a" stroke-width="2" class="cell-pulse" />
+              <text x="102" y="185" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">خلية α</text>
+              <text x="102" y="232" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="bold">تتحسس لانخفاض التحلون</text>
+              <text x="102" y="252" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">وتفرز الغلوكاغون</text>
+
+              <!-- Arrow Hypoglycemia -> Alpha Cell -->
+              <path d="M85,83 L85,115" stroke="#60a5fa" stroke-width="3" class="flow-arrow" />
+              <!-- Arrow Alpha Cell -> Glucagon into Blood -->
+              <path d="M145,115 L195,83" stroke="#f59e0b" stroke-width="3" class="flow-arrow" />
+              <polygon points="205,58 214,68 205,78 196,68" fill="#f59e0b" />
+              <text x="220" y="72" fill="#fcd34d" font-size="11" font-weight="bold">غلوكاغون</text>
+
+              <!-- Hepatocyte (Liver Cell - Right) -->
+              <rect x="215" y="115" width="330" height="195" rx="24" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" stroke-width="2.5" />
+              <text x="455" y="140" fill="#fcd34d" font-size="13" font-weight="bold">خلية كبدية (العضو المنفذ)</text>
+
+              <!-- Glucagon Membrane Receptor -->
+              <path d="M275,103 L275,123 M267,103 L275,113 L283,103" stroke="#f59e0b" stroke-width="3.5" fill="none" />
+              <polygon points="275,92 282,100 275,108 268,100" fill="#f59e0b" />
+              <text x="275" y="142" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="bold">مستقبل الغلوكاغون</text>
+
+              <!-- Glycogen Hydrolysis inside Liver Cell -->
+              <g transform="translate(245, 195)">
+                <rect x="0" y="0" width="275" height="90" rx="14" fill="rgba(120, 53, 15, 0.55)" stroke="#fbbf24" stroke-width="1.5" />
+                <text x="137" y="22" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="bold">إماهة الغليكوجين الكبدي إلى غلوكوز:</text>
+                <circle cx="42" cy="54" r="9" fill="#facc15" />
+                <circle cx="64" cy="54" r="9" fill="#facc15" />
+                <circle cx="86" cy="54" r="9" fill="#facc15" />
+                <text x="125" y="58" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">⟶</text>
+                <polygon points="165,44 175,50 175,62 165,68 155,62 155,50" fill="#facc15" />
+                <polygon points="195,44 205,50 205,62 195,68 185,62 185,50" fill="#facc15" />
+                <polygon points="225,44 235,50 235,62 225,68 215,62 215,50" fill="#facc15" />
+              </g>
+
+              <!-- Glucose Release Arrow back into Blood -->
+              <path d="M410,195 L410,83" stroke="#facc15" stroke-width="3.5" class="flow-arrow" />
+              <text x="410" y="165" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="bold" class="bg-slate-900">تحرير الغلوكوز في الدم</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: TARGET ORGANS & FATE OF GLUCOSE ==================== -->
+      <section class="slide glass-panel rounded-3xl p-6 sm:p-10" data-title="6. الأعضاء المنفذة ومصير الغلوكوز">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold text-teal-400 uppercase tracking-wider">المحور الخامس: الأعضاء المستهدفة</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">الأعضاء المنفذة في تنظيم التحلون ومصير الغلوكوز</h2>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 text-xs sm:text-sm font-bold">
+            ملاحظة هامة جداً
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Organ 1: Liver -->
+          <div class="glass-sub rounded-3xl p-5 border-t-4 border-t-amber-400 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl mb-4">
+                <i class="fa-solid fa-liver"></i>
+                <span class="font-black text-lg">كبد</span>
+              </div>
+              <h3 class="text-xl font-black text-white mb-2">1. الكبد (العضو المنفذ المركزي)</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                هو العضو الوحيد القادر على <strong>تخزين الغلوكوز وتحريره في الدم</strong> بفضل امتلاكه لإنزيم خاص (غلوكوز-6-فوسفاتاز).
+              </p>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-cyan-950/60 border border-cyan-500/30 text-cyan-200">
+                <strong>بوجود الأنسولين:</strong> تخزين الغلوكوز على شكل <strong>غليكوجين كبدي</strong>.
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-950/60 border border-amber-500/30 text-amber-200">
+                <strong>بوجود الغلوكاغون:</strong> إماهة الغليكوجين وتحرير الغلوكوز في الدم.
+              </div>
+            </div>
+          </div>
+
+          <!-- Organ 2: Muscles -->
+          <div class="glass-sub rounded-3xl p-5 border-t-4 border-t-rose-400 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-dumbbell"></i>
+              </div>
+              <h3 class="text-xl font-black text-white mb-2">2. العضلات الهيكلية</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                تستجيب للأنسولين وتخزن الغلوكوز على شكل <strong>غليكوجين عضلي</strong>، لكنها <strong>لا تحرر الغلوكوز في الدم أبداً</strong>.
+              </p>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-cyan-950/60 border border-cyan-500/30 text-cyan-200">
+                <strong>بوجود الأنسولين:</strong> امتصاص الغلوكوز وبلمرته إلى غليكوجين عضلي.
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/30 text-rose-200">
+                <strong>لماذا لا تحرره؟</strong> تستعمل مدخراتها حصرياً لإنتاج الطاقة (ATP) أثناء التقلص العضلي.
+              </div>
+            </div>
+          </div>
+
+          <!-- Organ 3: Adipose Tissue -->
+          <div class="glass-sub rounded-3xl p-5 border-t-4 border-t-teal-400 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-teal-500/20 text-teal-400 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <h3 class="text-xl font-black text-white mb-2">3. النسيج الدهني</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                تستجيب الخلايا الدهنية للأنسولين عند وجود فائض كبير من الغلوكوز لتحويله إلى مدخرات دهنية (ليبدات).
+              </p>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-cyan-950/60 border border-cyan-500/30 text-cyan-200">
+                <strong>بوجود الأنسولين:</strong> تحويل الغلوكوز إلى <strong>ثلاثي غليسيريد</strong> (دسم).
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-600/40 text-slate-300">
+                <strong>أهمية التخزين:</strong> مدخرات طاقوية طويلة المدى في العضوية.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: HUMORAL REGULATION SYSTEM (COMPREHENSIVE DIAGRAM) ==================== -->
+      <section class="slide glass-panel rounded-3xl p-6 sm:p-10" data-title="7. نموذج جهاز التنظيم الخلطي (المخطط التحصيلي)">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">المحور السادس: الحصيلة المعرفية</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">نموذج جهاز التنظيم الخلطي للتحلون</h2>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs sm:text-sm font-bold">
+            المراقبة الرجعية السالبة (Rétrocontrôle négatif)
+          </span>
+        </div>
+
+        <div class="bg-slate-900/90 rounded-3xl p-4 sm:p-6 border border-cyan-500/30">
+          <svg viewBox="0 0 800 350" class="w-full h-auto">
+            <!-- Regulated System (Top Box) -->
+            <rect x="230" y="12" width="340" height="72" rx="18" fill="rgba(16, 185, 129, 0.18)" stroke="#10b981" stroke-width="2.5" />
+            <text x="400" y="38" text-anchor="middle" fill="#6ee7b7" font-size="16" font-weight="900">الجهاز المنظَّم (Système réglé)</text>
+            <text x="400" y="64" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">الوسط الداخلي (الدم) — عامل متغير: التحلون ≈ 1 غ/ل</text>
+
+            <!-- Left Branch: Hyperglycemia -> Beta -> Insulin -->
+            <path d="M230,48 L125,48 L125,115" fill="none" stroke="#22d3ee" stroke-width="3" class="flow-arrow" />
+            <rect x="45" y="62" width="160" height="28" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5" />
+            <text x="125" y="81" text-anchor="middle" fill="#67e8f9" font-size="12" font-weight="bold">اضطراب: إفراط سكري (+)</text>
+
+            <rect x="25" y="115" width="200" height="70" rx="16" fill="rgba(8, 145, 178, 0.25)" stroke="#22d3ee" stroke-width="2" />
+            <text x="125" y="142" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">لواقط حساسة: الخلايا β</text>
+            <text x="125" y="166" text-anchor="middle" fill="#a5f3fc" font-size="12">جزر لانجرهانس (البنكرياس)</text>
+
+            <path d="M125,185 L125,245 L220,245" fill="none" stroke="#22d3ee" stroke-width="3" class="flow-arrow" />
+            <rect x="35" y="200" width="180" height="28" rx="8" fill="#0891b2" />
+            <text x="125" y="219" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">رسالة هرمونية: الأنسولين</text>
+
+            <!-- Right Branch: Hypoglycemia -> Alpha -> Glucagon -->
+            <path d="M570,48 L675,48 L675,115" fill="none" stroke="#f59e0b" stroke-width="3" class="flow-arrow" />
+            <rect x="595" y="62" width="160" height="28" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="675" y="81" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="bold">اضطراب: قصور سكري (-)</text>
+
+            <rect x="575" y="115" width="200" height="70" rx="16" fill="rgba(217, 119, 6, 0.25)" stroke="#f59e0b" stroke-width="2" />
+            <text x="675" y="142" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">لواقط حساسة: الخلايا α</text>
+            <text x="675" y="166" text-anchor="middle" fill="#fde68a" font-size="12">جزر لانجرهانس (البنكرياس)</text>
+
+            <path d="M675,185 L675,245 L580,245" fill="none" stroke="#f59e0b" stroke-width="3" class="flow-arrow" />
+            <rect x="585" y="200" width="180" height="28" rx="8" fill="#d97706" />
+            <text x="675" y="219" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">رسالة هرمونية: الغلوكاغون</text>
+
+            <!-- Center Bottom: Effector Organs -->
+            <rect x="220" y="205" width="360" height="82" rx="18" fill="rgba(99, 102, 241, 0.22)" stroke="#818cf8" stroke-width="2.5" />
+            <text x="400" y="232" text-anchor="middle" fill="#c7d2fe" font-size="15" font-weight="900">الأعضاء المنفذة (Effecteurs)</text>
+            <text x="400" y="255" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">الكبد (تخزين / تحرير) + العضلات والنسيج الدهني (تخزين)</text>
+            <text x="400" y="275" text-anchor="middle" fill="#94a3b8" font-size="11">جهاز الاتصال: الدم (نقل الهرمونات)</text>
+
+            <!-- Negative Feedback Arrow Upwards -->
+            <path d="M400,205 L400,88" fill="none" stroke="#34d399" stroke-width="4" class="flow-arrow" />
+            <polygon points="400,84 392,98 408,98" fill="#34d399" />
+            <rect x="295" y="132" width="210" height="32" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2" />
+            <text x="400" y="153" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="900">تصحيح وتعديل التحلون (1 غ/ل)</text>
+
+            <!-- Bottom Label for Regulating System -->
+            <rect x="180" y="305" width="440" height="34" rx="12" fill="rgba(15, 23, 42, 0.9)" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="400" y="327" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="bold">مجموع العناصر (اللواقط + جهاز الاتصال + المنفذات) = الجهاز المنظِّم (Système réglant)</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: INTERACTIVE VIRTUAL LAB (SIMULATION) ==================== -->
+      <section class="slide glass-panel rounded-3xl p-6 sm:p-10" data-title="8. المختبر الافتراضي: محاكاة منحنى التحلون">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">تطبيق عملي تفاعلي</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">المختبر الافتراضي: محاكاة تغيرات التحلون والهرمونات</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="triggerLabEvent('meal')" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-rose-500/25 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-utensils"></i> تناول وجبة سكرية
+            </button>
+            <button onclick="triggerLabEvent('fasting')" class="px-4 py-2 rounded-xl bg-blue-500 hover:bg-blue-400 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-blue-500/25 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-person-running"></i> صيام / نشاط عضلي
+            </button>
+            <button onclick="triggerLabEvent('reset')" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-xs sm:text-sm transition">
+              <i class="fa-solid fa-rotate-right"></i> توازن
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Live Dynamic SVG Chart -->
+          <div class="lg:col-span-8 bg-slate-950/90 rounded-3xl p-4 border border-cyan-500/25">
+            <div class="flex flex-wrap items-center justify-between text-xs mb-2 gap-2">
+              <span class="font-bold text-slate-300">منحنى التغيرات الزمنية في الدم</span>
+              <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1 text-emerald-400 font-bold"><span class="w-3 h-1.5 bg-emerald-400 inline-block rounded"></span> التحلون (غ/ل)</span>
+                <span class="flex items-center gap-1 text-cyan-400 font-bold"><span class="w-3 h-1.5 bg-cyan-400 inline-block rounded"></span> الأنسولين</span>
+                <span class="flex items-center gap-1 text-amber-400 font-bold"><span class="w-3 h-1.5 bg-amber-400 inline-block rounded"></span> الغلوكاغون</span>
+              </div>
+            </div>
+
+            <svg id="labChartSvg" viewBox="0 0 600 280" class="w-full h-auto bg-slate-900/60 rounded-2xl border border-slate-800">
+              <!-- Reference Line (1.0 g/L) -->
+              <line x1="45" y1="140" x2="585" y2="140" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6 4" />
+              <text x="530" y="132" fill="#34d399" font-size="11" font-weight="bold">1.0 غ/ل</text>
+
+              <!-- Axes -->
+              <line x1="45" y1="20" x2="45" y2="250" stroke="#64748b" stroke-width="2" />
+              <line x1="45" y1="250" x2="585" y2="250" stroke="#64748b" stroke-width="2" />
+              <text x="22" y="35" fill="#94a3b8" font-size="10">2.0</text>
+              <text x="22" y="143" fill="#34d399" font-size="10" font-weight="bold">1.0</text>
+              <text x="22" y="248" fill="#94a3b8" font-size="10">0.4</text>
+              <text x="540" y="268" fill="#94a3b8" font-size="11">الزمن (د)</text>
+
+              <!-- Polylines updated dynamically via JS -->
+              <polyline id="lineGlycemia" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="" />
+              <polyline id="lineInsulin" fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="5 3" points="" />
+              <polyline id="lineGlucagon" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="5 3" points="" />
+            </svg>
+          </div>
+
+          <!-- Real-Time Telemetry Panel -->
+          <div class="lg:col-span-4 space-y-3">
+            <div class="glass-sub rounded-2xl p-4">
+              <div class="text-xs text-slate-400 font-bold">الحالة الفيزيولوجية الحالية</div>
+              <div id="labStateTitle" class="text-lg font-black text-emerald-400 mt-0.5">حالة توازن سكري طبيعي</div>
+              <p id="labStateDesc" class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                اضغط على زر <strong>"تناول وجبة سكرية"</strong> أو <strong>"صيام / نشاط عضلي"</strong> لمشاهدة استجابة البنكرياس والعودة التلقائية للقيمة المرجعية.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="glass-sub rounded-xl p-2.5">
+                <div class="text-[11px] text-slate-400">التحلون</div>
+                <div id="labValGly" class="text-base sm:text-lg font-black text-emerald-400">1.00</div>
+                <div class="text-[10px] text-slate-400">غ/ل</div>
+              </div>
+              <div class="glass-sub rounded-xl p-2.5">
+                <div class="text-[11px] text-slate-400">الأنسولين</div>
+                <div id="labValIns" class="text-base sm:text-lg font-black text-cyan-400">متوسط</div>
+                <div class="text-[10px] text-slate-400">خلايا β</div>
+              </div>
+              <div class="glass-sub rounded-xl p-2.5">
+                <div class="text-[11px] text-slate-400">الغلوكاغون</div>
+                <div id="labValGlu" class="text-base sm:text-lg font-black text-amber-400">متوسط</div>
+                <div class="text-[10px] text-slate-400">خلايا α</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: COMPARISON TABLE (INSULIN VS GLUCAGON) ==================== -->
+      <section class="slide glass-panel rounded-3xl p-6 sm:p-10" data-title="9. جدول مقارنة بين الأنسولين والغلوكاغون">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">ملخص للمراجعة والامتحانات</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">مقارنة شاملة بين هرموني الأنسولين والغلوكاغون</h2>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-400/30 text-xs sm:text-sm font-bold">
+            تأثير متعاكس (Antagoniste)
+          </span>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-700/80">
+          <table class="w-full text-right border-collapse text-xs sm:text-sm md:text-base">
+            <thead>
+              <tr class="bg-slate-900/95 text-slate-200 border-b border-slate-700">
+                <th class="p-3.5 sm:p-4 font-extrabold text-slate-300 w-1/4">وجه المقارنة</th>
+                <th class="p-3.5 sm:p-4 font-black text-cyan-300 w-3/8 bg-cyan-950/30">هرمون الأنسولين (Insuline)</th>
+                <th class="p-3.5 sm:p-4 font-black text-amber-300 w-3/8 bg-amber-950/30">هرمون الغلوكاغون (Glucagon)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 bg-slate-950/50">
+              <tr class="hover:bg-slate-900/60 transition">
+                <td class="p-3.5 font-bold text-slate-300">الطبيعة الكيميائية</td>
+                <td class="p-3.5 text-slate-200">هرمون ذو طبيعة <strong>بروتينية</strong> (متعدد ببتيد).</td>
+                <td class="p-3.5 text-slate-200">هرمون ذو طبيعة <strong>بروتينية</strong> (متعدد ببتيد).</td>
+              </tr>
+              <tr class="hover:bg-slate-900/60 transition">
+                <td class="p-3.5 font-bold text-slate-300">الخلايا المفرزة</td>
+                <td class="p-3.5 text-cyan-200 font-semibold">الخلايا بيتا (β) المركزية في جزر لانجرهانس.</td>
+                <td class="p-3.5 text-amber-200 font-semibold">الخلايا ألفا (α) المحيطية في جزر لانجرهانس.</td>
+              </tr>
+              <tr class="hover:bg-slate-900/60 transition">
+                <td class="p-3.5 font-bold text-slate-300">عامل التنبيه (المثير)</td>
+                <td class="p-3.5 text-slate-200">ارتفاع نسبة السكر في الدم (<strong>إفراط سكري</strong> &gt; 1.1 غ/ل).</td>
+                <td class="p-3.5 text-slate-200">انخفاض نسبة السكر في الدم (<strong>قصور سكري</strong> &lt; 0.8 غ/ل).</td>
+              </tr>
+              <tr class="hover:bg-slate-900/60 transition">
+                <td class="p-3.5 font-bold text-slate-300">الأعضاء المستهدفة</td>
+                <td class="p-3.5 text-slate-200">الكبد، العضلات، والنسيج الدهني.</td>
+                <td class="p-3.5 text-slate-200">الكبد أساساً (الخلايا الكبدية).</td>
+              </tr>
+              <tr class="hover:bg-slate-900/60 transition">
+                <td class="p-3.5 font-bold text-slate-300">آلية التأثير الخلوي</td>
+                <td class="p-3.5 text-slate-200">رفع نفاذية الغلوكوز وتنشيط <strong>بلمرته إلى غليكوجين</strong> (أو دسم).</td>
+                <td class="p-3.5 text-slate-200">تنشيط <strong>إماهة الغليكوجين الكبدي</strong> إلى غلوكوز وتحريره في الدم.</td>
+              </tr>
+              <tr class="hover:bg-slate-900/60 transition">
+                <td class="p-3.5 font-bold text-slate-300">النتيجة الفيزيولوجية</td>
+                <td class="p-3.5 text-emerald-300 font-extrabold">خفض التحلون وإعادته نحو 1 غ/ل (هرمون القصور السكري).</td>
+                <td class="p-3.5 text-emerald-300 font-extrabold">رفع التحلون وإعادته نحو 1 غ/ل (هرمون الإفراط السكري).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: DIABETES & PATHOLOGY APPLICATION ==================== -->
+      <section class="slide glass-panel rounded-3xl p-6 sm:p-10" data-title="10. تطبيقات طبية: الداء السكري">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold text-rose-400 uppercase tracking-wider">امتدادات صحية وتطبيقية</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">اختلال التنظيم الهرموني: الداء السكري (Diabète)</h2>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-400/30 text-xs sm:text-sm font-bold">
+            تحلون صائم ≥ 1.26 غ/ل
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Type 1 Diabetes -->
+          <div class="glass-sub rounded-3xl p-6 border-r-4 border-r-rose-500 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-black text-rose-400">الداء السكري من النمط 1 (DID)</h3>
+              <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold">مرتبط بالأنسولين</span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              يظهر غالباً في سن مبكرة، وينتج عن <strong>تخريب مناعي ذاتي للخلايا بيتا (β)</strong> في جزر لانجرهانس، مما يؤدي إلى <strong>انعدام إفراز الأنسولين</strong>.
+            </p>
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-700 text-xs text-cyan-300 font-bold">
+              <i class="fa-solid fa-syringe ml-1"></i> العلاج: حقن منتظمة لهرمون الأنسولين مع مراقبة مستمرة للتحلون.
+            </div>
+          </div>
+
+          <!-- Type 2 Diabetes -->
+          <div class="glass-sub rounded-3xl p-6 border-r-4 border-r-amber-500 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-black text-amber-400">الداء السكري من النمط 2 (DNID)</h3>
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">مقاومة الأنسولين</span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              يظهر غالباً عند البالغين، حيث يكون إفراز الأنسولين موجوداً لكن <strong>الخلايا المستهدفة لا تستجيب له</strong> (خلل في المستقبلات الغشائية أو نقص حساسية الخلايا).
+            </p>
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-700 text-xs text-emerald-300 font-bold">
+              <i class="fa-solid fa-heart-pulse ml-1"></i> الوقاية والعلاج: حمية غذائية متوازنة، نشاط رياضي منتظم، وأدوية محسنة لحساسية المستقبلات.
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Floating Presentation Controls -->
+  <footer class="sticky bottom-0 z-30 bg-slate-950/90 backdrop-blur-md border-t border-slate-800 px-4 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-4">
+        <button id="prevBtn" onclick="prevSlide()"
+          class="px-4 sm:px-6 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-sm sm:text-base border border-slate-600/50 transition flex items-center gap-2">
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>السابق</span>
+        </button>
+
+        <!-- Slide Dots Indicator -->
+        <div id="slideDots" class="hidden sm:flex items-center gap-1.5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <button id="nextBtn" onclick="nextSlide()"
+          class="px-4 sm:px-6 py-2 rounded-xl bg-gradient-to-l from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 disabled:opacity-40 disabled:pointer-events-none text-slate-950 font-black text-sm sm:text-base shadow-lg shadow-cyan-500/20 transition flex items-center gap-2">
+          <span>التالي</span>
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </div>
+
+      <!-- شريط توقيع الفريق والمؤسسة في التذييل -->
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] sm:text-xs text-slate-400 border-t border-slate-800/80 pt-1.5 text-center">
+        <span class="text-cyan-300 font-bold"><i class="fa-solid fa-users ml-1"></i> إعداد: لعيادي محمد أمين &amp; بن يخو عبد الرحمان</span>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <span class="text-teal-300 font-semibold">السنة الثانية ثانوي علوم تجريبية</span>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <span class="text-amber-300 font-bold"><i class="fa-solid fa-school ml-1"></i> ثانوية نعيمي عبد الله - تيزي -</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript Logic for Presentation, Simulations & Quiz -->
+  <script>
+    // ==================== SLIDE MANAGEMENT ====================
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlideIndex = 0;
+
+    document.getElementById('totalSlidesNum').textContent = totalSlides;
+
+    // Build Sidebar & Dots
+    const sidebarList = document.getElementById('sidebarList');
+    const slideDots = document.getElementById('slideDots');
+
+    slides.forEach((slide, idx) => {
+      const title = slide.getAttribute('data-title') || `شريحة ${idx + 1}`;
+      
+      // Sidebar item
+      const btn = document.createElement('button');
+      btn.className = 'sidebar-item w-full text-right p-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 bg-slate-900/70 hover:bg-cyan-500/20 text-slate-300 border border-slate-800';
+      btn.innerHTML = `<span class="w-6 h-6 rounded-lg bg-slate-800 text-cyan-400 flex items-center justify-center text-xs font-black shrink-0">${idx + 1}</span><span class="truncate">${title}</span>`;
+      btn.onclick = () => {
+        goToSlide(idx);
+        toggleSidebar();
+      };
+      sidebarList.appendChild(btn);
+
+      // Footer dot
+      const dot = document.createElement('button');
+      dot.className = 'slide-dot h-2.5 rounded-full transition-all duration-300 bg-slate-700 hover:bg-cyan-400 w-2.5';
+      dot.title = title;
+      dot.onclick = () => goToSlide(idx);
+      slideDots.appendChild(dot);
+    });
+
+    function updateSlideUI() {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentSlideIndex);
+      });
+
+      // Update numbers & progress bar
+      document.getElementById('currentSlideNum').textContent = currentSlideIndex + 1;
+      const currentTitle = slides[currentSlideIndex].getAttribute('data-title');
+      document.getElementById('headerSlideTitle').textContent = currentTitle;
+
+      const progressPercent = ((currentSlideIndex + 1) / totalSlides) * 100;
+      document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+      // Update buttons state
+      document.getElementById('prevBtn').disabled = currentSlideIndex === 0;
+      document.getElementById('nextBtn').disabled = currentSlideIndex === totalSlides - 1;
+
+      // Update sidebar active item
+      document.querySelectorAll('.sidebar-item').forEach((item, idx) => {
+        if (idx === currentSlideIndex) {
+          item.classList.add('bg-cyan-500/25', 'border-cyan-400', 'text-white');
+        } else {
+          item.classList.remove('bg-cyan-500/25', 'border-cyan-400', 'text-white');
+        }
+      });
+
+      // Update footer dots
+      document.querySelectorAll('.slide-dot').forEach((dot, idx) => {
+        if (idx === currentSlideIndex) {
+          dot.classList.remove('w-2.5', 'bg-slate-700');
+          dot.classList.add('w-7', 'bg-cyan-400');
+        } else {
+          dot.classList.remove('w-7', 'bg-cyan-400');
+          dot.classList.add('w-2.5', 'bg-slate-700');
+        }
+      });
+    }
+
+    function nextSlide() {
+      if (currentSlideIndex < totalSlides - 1) {
+        currentSlideIndex++;
+        updateSlideUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        updateSlideUI();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlideIndex = index;
+        updateSlideUI();
+      }
+    }
+
+    // Keyboard Navigation (RTL aware: Left arrow goes next, Right arrow goes prev)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') nextSlide();
+      if (e.key === 'ArrowRight') prevSlide();
+    });
+
+    // Sidebar Toggle
+    function toggleSidebar() {
+      const sidebar = document.getElementById('slideSidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      sidebar.classList.toggle('translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    // Fullscreen Toggle
+    function toggleFullScreen() {
+      const icon = document.getElementById('fullscreenIcon');
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+        icon.classList.replace('fa-expand', 'fa-compress');
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+          icon.classList.replace('fa-compress', 'fa-expand');
+        }
+      }
+    }
+
+    // ==================== SLIDE 2: GLUCOMETER INTERACTIVITY ====================
+    function updateGlucometer(val) {
+      const num = parseFloat(val);
+      const valDisplay = document.getElementById('glucoValueDisplay');
+      const box = document.getElementById('glucometerBox');
+      const badge = document.getElementById('glucoStatusBadge');
+      const actionText = document.getElementById('glucoActionText');
+
+      valDisplay.textContent = num.toFixed(2);
+
+      if (num < 0.80) {
+        // Hypoglycemia
+        box.className = 'rounded-2xl p-5 bg-blue-950/70 border-2 border-blue-400 transition-colors duration-300 text-center mb-5';
+        valDisplay.className = 'text-5xl sm:text-6xl font-black text-blue-400 tracking-tight';
+        badge.className = 'inline-block mt-3 px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-blue-500/25 text-blue-300 border border-blue-400/50';
+        badge.textContent = 'قصور سكري (Hypoglycémie)';
+        actionText.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400 ml-1"></i> <strong>استجابة العضوية:</strong> تتحسس <strong>الخلايا α</strong> وتفرز <strong>الغلوكاغون</strong> الذي ينشط إماهة الغليكوجين الكبدي لرفع التحلون إلى 1 غ/ل.`;
+      } else if (num <= 1.10) {
+        // Normal
+        box.className = 'rounded-2xl p-5 bg-emerald-950/60 border-2 border-emerald-400 transition-colors duration-300 text-center mb-5';
+        valDisplay.className = 'text-5xl sm:text-6xl font-black text-emerald-400 tracking-tight';
+        badge.className = 'inline-block mt-3 px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+        badge.textContent = 'حالة طبيعية (توازن سكري - القيمة المرجعية)';
+        actionText.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 ml-1"></i> <strong>استجابة العضوية:</strong> توازن دقيق بين إفراز الأنسولين والغلوكاغون يحافظ على ثبات التحلون لتزويد الخلايا بالطاقة بانتظام.`;
+      } else {
+        // Hyperglycemia
+        box.className = 'rounded-2xl p-5 bg-rose-950/70 border-2 border-rose-400 transition-colors duration-300 text-center mb-5';
+        valDisplay.className = 'text-5xl sm:text-6xl font-black text-rose-400 tracking-tight';
+        badge.className = 'inline-block mt-3 px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-rose-500/25 text-rose-300 border border-rose-400/50';
+        badge.textContent = 'إفراط سكري (Hyperglycémie)';
+        actionText.innerHTML = `<i class="fa-solid fa-bolt text-cyan-400 ml-1"></i> <strong>استجابة العضوية:</strong> تتحسس <strong>الخلايا β</strong> وتفرز <strong>الأنسولين</strong> الذي يحفز تخزين الغلوكوز على شكل غليكوجين في الكبد والعضلات.`;
+      }
+    }
+
+    // ==================== SLIDE 3: PANCREAS HISTOLOGY SELECTION ====================
+    function selectPancreasPart(part) {
+      ['beta', 'alpha', 'acinar'].forEach(p => {
+        const el = document.getElementById(`card-${p}`);
+        if (p === part) {
+          el.classList.add('ring-2', 'ring-cyan-400', 'bg-slate-800/90');
+        } else {
+          el.classList.remove('ring-2', 'ring-cyan-400', 'bg-slate-800/90');
+        }
+      });
+    }
+
+    // ==================== SLIDE 8: VIRTUAL LAB SIMULATION ====================
+    let labInterval = null;
+    let timeStep = 0;
+    let glyData = [];
+    let insData = [];
+    let gluData = [];
+    let currentLabMode = 'normal';
+
+    function initLabData() {
+      glyData = [];
+      insData = [];
+      gluData = [];
+      for (let i = 0; i <= 25; i++) {
+        glyData.push(1.0);
+        insData.push(1.0);
+        gluData.push(1.0);
+      }
+      renderLabChart();
+    }
+
+    function renderLabChart() {
+      const width = 530;
+      const startX = 50;
+      const stepX = width / 25;
+
+      // Map value (0.4 to 2.0) to Y (245 down to 25)
+      const mapY = (val) => 245 - ((val - 0.4) / 1.6) * 215;
+
+      const glyPts = glyData.map((v, i) => `${startX + i * stepX},${mapY(v)}`).join(' ');
+      const insPts = insData.map((v, i) => `${startX + i * stepX},${mapY(v)}`).join(' ');
+      const gluPts = gluData.map((v, i) => `${startX + i * stepX},${mapY(v)}`).join(' ');
+
+      document.getElementById('lineGlycemia').setAttribute('points', glyPts);
+      document.getElementById('lineInsulin').setAttribute('points', insPts);
+      document.getElementById('lineGlucagon').setAttribute('points', gluPts);
+    }
+
+    function triggerLabEvent(mode) {
+      clearInterval(labInterval);
+      currentLabMode = mode;
+      timeStep = 0;
+
+      const titleEl = document.getElementById('labStateTitle');
+      const descEl = document.getElementById('labStateDesc');
+
+      if (mode === 'reset') {
+        initLabData();
+        titleEl.textContent = 'حالة توازن سكري طبيعي';
+        titleEl.className = 'text-lg font-black text-emerald-400 mt-0.5';
+        descEl.textContent = 'التحلون مستقر عند القيمة المرجعية 1.00 غ/ل.';
+        document.getElementById('labValGly').textContent = '1.00';
+        document.getElementById('labValIns').textContent = 'متوسط';
+        document.getElementById('labValGlu').textContent = 'متوسط';
+        return;
+      }
+
+      if (mode === 'meal') {
+        titleEl.textContent = 'استجابة لوجبة غذائية غنية بالسكريات';
+        titleEl.className = 'text-lg font-black text-cyan-400 mt-0.5';
+        descEl.textContent = 'يرتفع التحلون في البداية، فتستجيب الخلايا β بزيادة إفراز الأنسولين لتخزين الفائض والعودة إلى 1 غ/ل.';
+      } else if (mode === 'fasting') {
+        titleEl.textContent = 'استجابة لحالة صيام أو نشاط عضلي';
+        titleEl.className = 'text-lg font-black text-amber-400 mt-0.5';
+        descEl.textContent = 'ينخفض التحلون بسبب استهلاك الخلايا للغلوكوز، فتستجيب الخلايا α بإفراز الغلوكاغون لتحرير الغلوكوز الكبدي.';
+      }
+
+      labInterval = setInterval(() => {
+        timeStep++;
+        let g = 1.0, ins = 1.0, glu = 1.0;
+
+        if (mode === 'meal') {
+          // Gaussian-like surge then homeostatic return
+          const surge = Math.exp(-Math.pow(timeStep - 5, 2) / 14) * 0.75;
+          const insSurge = Math.exp(-Math.pow(timeStep - 7, 2) / 18) * 0.85;
+          g = 1.0 + surge;
+          ins = 1.0 + insSurge;
+          glu = Math.max(0.55, 1.0 - insSurge * 0.45);
+        } else if (mode === 'fasting') {
+          const drop = Math.exp(-Math.pow(timeStep - 5, 2) / 14) * 0.35;
+          const gluSurge = Math.exp(-Math.pow(timeStep - 7, 2) / 18) * 0.80;
+          g = 1.0 - drop;
+          glu = 1.0 + gluSurge;
+          ins = Math.max(0.55, 1.0 - gluSurge * 0.45);
+        }
+
+        glyData.shift(); glyData.push(g);
+        insData.shift(); insData.push(ins);
+        gluData.shift(); gluData.push(glu);
+
+        renderLabChart();
+
+        document.getElementById('labValGly').textContent = g.toFixed(2);
+        document.getElementById('labValIns').textContent = ins > 1.2 ? 'مرتفع ↑' : (ins < 0.85 ? 'منخفض ↓' : 'طبيعي');
+        document.getElementById('labValGlu').textContent = glu > 1.2 ? 'مرتفع ↑' : (glu < 0.85 ? 'منخفض ↓' : 'طبيعي');
+
+        if (timeStep >= 22) {
+          clearInterval(labInterval);
+        }
+      }, 220);
+    }
+
+    // Initialize everything on load
+    window.onload = function() {
+      updateSlideUI();
+      initLabData();
+    };
+  </script>
 </body>
 </html>
