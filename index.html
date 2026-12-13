@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>أهلاً بك</title>
+  <style>
+    :root { --ink:#18211d; --cream:#f4f0e6; --green:#2f5d50; --lime:#d8e8a3; --orange:#ef9d78; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:Tahoma,Arial,sans-serif; color:var(--ink); background:radial-gradient(circle at 12% 18%,rgba(216,232,163,.75) 0 8%,transparent 8.5%),var(--cream); }
+    .shell { min-height:100vh; display:grid; grid-template-rows:auto 1fr auto; padding:28px clamp(20px,5vw,72px); }
+    nav { display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; }
+    .brand-mark { width:38px; height:38px; display:grid; place-items:center; border:2px solid var(--ink); border-radius:50%; background:var(--lime); transform:rotate(-8deg); }
+    .links { display:flex; gap:clamp(18px,3vw,42px); font-size:14px; }
+    .links a { color:inherit; text-decoration:none; }
+    main { display:grid; grid-template-columns:1.08fr .92fr; align-items:center; gap:clamp(28px,6vw,90px); width:100%; max-width:1180px; margin:0 auto; padding:54px 0; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; margin-bottom:18px; font-size:14px; font-weight:700; }
+    .eyebrow::before { content:""; width:34px; height:2px; background:var(--orange); }
+    h1 { max-width:720px; margin:0; font-size:clamp(52px,8vw,104px); line-height:.96; letter-spacing:-.055em; }
+    h1 span { color:var(--green); }
+    .lead { max-width:520px; margin:26px 0 34px; color:#59615d; font-size:clamp(16px,1.5vw,20px); line-height:1.9; }
+    .actions { display:flex; align-items:center; gap:18px; }
+    .button { min-width:150px; display:inline-flex; justify-content:center; align-items:center; gap:10px; padding:15px 22px; border:2px solid var(--ink); border-radius:999px; background:var(--ink); color:white; text-decoration:none; font-weight:700; box-shadow:5px 5px 0 var(--orange); transition:transform .2s,box-shadow .2s; }
+    .button:hover { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--orange); }
+    .art { position:relative; min-height:500px; display:grid; place-items:center; }
+    .sun { position:absolute; width:430px; height:430px; border:2px solid var(--ink); border-radius:50%; background:var(--lime); }
+    .sun::before,.sun::after { content:""; position:absolute; border:2px solid var(--ink); border-radius:50%; }
+    .sun::before { width:310px; height:310px; left:58px; top:58px; border-color:rgba(24,33,29,.18); }
+    .sun::after { width:140px; height:140px; right:-28px; top:54px; background:var(--orange); }
+    .arch { position:relative; z-index:2; width:248px; height:350px; border:3px solid var(--ink); border-bottom:0; border-radius:124px 124px 12px 12px; background:var(--cream); box-shadow:14px 14px 0 var(--green); display:grid; place-items:center; }
+    .arch-inner { width:145px; height:215px; margin-top:70px; border:3px solid var(--ink); border-bottom:0; border-radius:73px 73px 0 0; background:var(--orange); }
+    .star { position:absolute; z-index:3; width:56px; height:56px; left:8%; bottom:18%; background:var(--orange); clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 93%,50% 71%,21% 93%,32% 57%,2% 35%,39% 35%); transform:rotate(12deg); }
+    footer { display:flex; justify-content:space-between; color:#747b77; font-size:13px; }
+    @media (max-width:850px) {
+      .shell { padding:22px 20px; } .links { display:none; }
+      main { grid-template-columns:1fr; text-align:center; padding:38px 0 20px; }
+      h1 { margin-inline:auto; } .eyebrow { justify-content:center; } .lead { margin-inline:auto; } .actions { justify-content:center; }
+      .art { min-height:390px; transform:scale(.82); margin:-30px 0; }
+      footer { justify-content:center; } footer span:last-child { display:none; }
+    }
+    @media (max-width:480px) { h1 { font-size:48px; } .art { transform:scale(.68); margin:-70px 0; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav aria-label="التنقل الرئيسي">
+      <div class="brand"><span class="brand-mark">✦</span><span>نَوْر</span></div>
+      <div class="links"><a href="#about">عن نَوْر</a><a href="#services">الخدمات</a><a href="#contact">تواصل معنا</a></div>
+    </nav>
+    <main>
+      <section>
+        <div class="eyebrow">مرحباً بك في عالمنا</div>
+        <h1>ابدأ رحلتك <span>من هنا</span></h1>
+        <p class="lead">نصنع أفكاراً بسيطة وملهمة تتحول إلى تجارب جميلة، لأن البداية الكبيرة تنمو من خطوة صغيرة.</p>
+        <div class="actions"><a class="button" href="#start">اكتشف المزيد <span aria-hidden="true">←</span></a></div>
+      </section>
+      <section class="art" aria-label="رسم تجريدي">
+        <div class="sun"></div><div class="arch"><div class="arch-inner"></div></div><div class="star"></div>
+      </section>
+    </main>
+    <footer><span>© 2026 نَوْر. جميع الحقوق محفوظة</span><span>صُممت بحب واهتمام</span></footer>
+  </div>
+</body>
+</html>
